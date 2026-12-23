@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Index Golf: speed up a real database in the fewest strokes</title>
+  <meta name="description" content="Nine slow queries on a real SQLite database in your browser. Write the index that takes the least work.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Index Golf</h1>
+    <p>Nine slow queries, one real database in your browser. Write the index that needs the least work. Every step SQLite takes is a stroke.</p>
+    <a href="#range">Try your own query</a>
+  </header>
+  <main>
+    <p id="loading" role="status">Building the library's 73,000 rows…</p>
+    <div id="game" hidden>
+      <nav aria-label="Scorecard">
+        <ol id="card"></ol>
+        <p><strong id="total"></strong> <button id="share" class="plain" type="button" hidden>Copy score</button> <span id="share-status" role="status"></span></p>
+      </nav>
+      <div class="hole">
+        <section class="tee" aria-labelledby="hole-name">
+          <p id="hole-number"></p>
+          <h2 id="hole-name" tabindex="-1"></h2>
+          <p id="story"></p>
+          <div id="queries"></div>
+          <form id="shot">
+            <label for="sql">Your index</label>
+            <textarea id="sql" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="CREATE INDEX shot ON table(column)" aria-describedby="rules message"></textarea>
+            <p id="rules"></p>
+            <p id="message" class="problem" role="alert"></p>
+            <button>Take the shot</button>
+          </form>
+          <details id="hint"><summary>I'm stuck</summary><p id="stuck"></p></details>
+          <details><summary>The tables</summary>
+            <pre>members(id, email, name, city, joined)      8,000 rows
+books(id, title, author, shelf, year)       5,000 rows
+loans(id, member_id, book_id, taken_on,
+      due_on, returned_on, fine)           60,000 rows</pre>
+          </details>
+        </section>
+        <section class="green" aria-label="Result">
+          <canvas id="fairway" role="img"></canvas>
+          <div id="result" aria-live="polite">
+            <p id="score"></p>
+            <p class="big"><span id="strokes"></span> <span id="compare"></span></p>
+          </div>
+          <h3>What SQLite does</h3>
+          <ul id="plan" class="plan"></ul>
+          <div id="lesson" hidden>
+            <h3>Why it works</h3>
+            <p id="lesson-text"></p>
+            <button id="next" type="button">Next hole</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section id="range" aria-labelledby="range-heading">
+      <h2 id="range-heading">Driving range</h2>
+      <p>Bring your own tables and query, from an assignment or a slow page. Everything runs in this tab and nothing is uploaded.</p>
+      <form id="range-form">
+        <div><label for="range-setup">Tables and rows</label>
+        <textarea id="range-setup" rows="9" spellcheck="false">CREATE TABLE marks(student INTEGER, course TEXT, score INTEGER);
+WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i &lt; 20000)
+INSERT INTO marks SELECT i % 2500, 'CS' || (100 + i % 40), (i * 37) % 101 FROM n;</textarea></div>
+        <div><label for="range-query">Query</label>
+        <textarea id="range-query" rows="3" spellcheck="false">SELECT student, score FROM marks
+WHERE course = 'CS117' ORDER BY score DESC LIMIT 5</textarea>
+        <label for="range-sql">Your indexes</label>
+        <textarea id="range-sql" rows="3" spellcheck="false">CREATE INDEX top ON marks(course, score)</textarea>
+        <button>Hit it</button></div>
+      </form>
+      <div id="range-result" aria-live="polite"></div>
+    </section>
+
+    <section class="about">
+      <h2>How scoring works</h2>
+      <p>SQLite turns each query into a small program and counts the steps it runs. That count is your strokes. It depends on your index, not on your computer, so scores can be compared. Fewer steps usually means a faster query, but it is a count of work, not a stopwatch: disk reads are not included.</p>
+      <p>A birdie is as good as our best answer. Par is a good index. A bogey is within four times par.</p>
+    </section>
+  </main>
+  <footer><p>Runs on <a href="https://sqlite.org/wasm">SQLite's own WebAssembly build</a>. Your scorecard stays in this browser.</p></footer>
+</body>
+</html>

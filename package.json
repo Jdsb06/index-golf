@@ -1,0 +1,21 @@
+{
+  "name": "index-golf",
+  "version": "1.0.0",
+  "description": "Speed up a real SQLite database in the fewest strokes",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test test/engine.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource/familjen-grotesk": "^5.3.1",
+    "@fontsource/spline-sans-mono": "^5.3.1",
+    "@sqlite.org/sqlite-wasm": "^3.55.0-build1"
+  },
+  "devDependencies": {
+    "playwright": "1.63"
+  },
+  "type": "module",
+  "private": true
+}
