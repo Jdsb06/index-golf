@@ -2,6 +2,8 @@
 
 **Nine slow queries, one real database in your browser. Write the index that takes the least work.**
 
+**Play:** https://jdsb06.github.io/index-golf/ &nbsp; **90-second walkthrough:** [docs/demo.mp4](docs/demo.mp4)
+
 For students learning databases. Courses explain indexes with diagrams; here you write one, SQLite runs the query, and every step its virtual machine takes is a stroke. No account, no server, no API key.
 
 ## Play
